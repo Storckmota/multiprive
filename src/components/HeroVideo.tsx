@@ -84,21 +84,22 @@ export function HeroVideo() {
               alt=""
               loading={idx === 0 ? 'eager' : 'lazy'}
               fetchPriority={idx === 0 ? 'high' : 'auto'}
-              className="absolute inset-0 w-full h-full object-cover object-center transition-[opacity,transform] ease-out"
+              className="absolute inset-0 w-full h-full object-cover object-center transition-[opacity,transform] ease-linear"
               style={{
                 opacity: ativa ? 1 : 0,
-                transform: ativa && !pausado ? 'scale(1.06)' : 'scale(1)',
-                transitionDuration: ativa ? '1100ms, 4500ms' : '1100ms, 1100ms',
+                transform: ativa && !pausado ? 'translate3d(0, 0, 0) scale(1.045)' : 'translate3d(0, 0, 0) scale(1)',
+                transitionDuration: ativa ? '900ms, 4500ms' : '900ms, 900ms',
+                willChange: 'transform, opacity',
               }}
             />
           );
         })}
       </div>
 
-      {/* Camada 2: Vídeo MP4 HD nativo — entra suavemente apenas quando os frames começam efetivamente a reproduzir */}
+      {/* Camada 2: Vídeo MP4 HD nativo estabilizado (30fps sub-pixel) — entra suavemente apenas quando reproduz */}
       <video
         ref={videoRef}
-        src="/videos/multipreve-hero.mp4"
+        src="/videos/multipreve-hero.mp4?v=2"
         autoPlay
         muted
         loop
